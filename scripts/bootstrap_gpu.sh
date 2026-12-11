@@ -2,6 +2,17 @@
 # One-shot bootstrap for a fresh cloud GPU box (Ubuntu 22.04 recommended, NVIDIA driver preinstalled).
 # Run from the repo root:  bash scripts/bootstrap_gpu.sh [--skip-download]
 # Optional env: LONGCAT_INT8=1 (48 GB GPU), HF_TOKEN (if Hugging Face asks for auth), MAX_JOBS (flash-attn build).
+#
+# NVIDIA Brev setup note (brev.dev):
+#   1. Create an instance with ONE 80 GB GPU (A100/H100). Check per-GPU VRAM, not the multi-GPU total.
+#   2. Set the disk to 200 GB or more; the default is often too small for the weights.
+#   3. Choose an Ubuntu 22.04 image with the NVIDIA driver preinstalled. A VM image is safest;
+#      a container image may lack sudo/apt rights or a persistent ~/.bashrc.
+#   4. Connect with `brev shell <instance>` or plain SSH, then clone the repo and run this script in tmux.
+#   5. To reach the app, tunnel with `brev port-forward <instance> -p 7860:7860` or
+#      `ssh -L 7860:127.0.0.1:7860 ...`. The app only listens on 127.0.0.1.
+#   6. Stop or delete the instance when finished; GPU time is billed while it runs.
+#   Brev's CLI and image options change over time, so verify these steps against its current docs.
 set -euo pipefail
 cd "$(dirname "$0")/.."
 
