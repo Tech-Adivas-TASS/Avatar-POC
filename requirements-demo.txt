@@ -1,0 +1,4 @@
+gradio>=4.44,<6
+google-genai>=2.25.0,<3
+imageio-ffmpeg>=0.5
+huggingface_hub>=0.25
